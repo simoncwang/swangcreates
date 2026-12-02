@@ -28,6 +28,8 @@ Run the same command without `--dry-run` to create WebP copies and `details.json
 
 Edit the gallery title and cover in `details.json`, fill in each photo's `caption` and `alt` text, and reorder the `photos` array to set the display order. Repeating the same import keeps existing copies and your edits, and appends exports with new filenames. Use distinct base filenames for each photo in a gallery.
 
+Add a gallery `date` as `YYYY`, `YYYY-MM`, or `YYYY-MM-DD` to sort galleries newest first. The newest gallery with photos leads the homepage. Add `location` to show a place alongside its date.
+
 Each photo can also include `dimensions` with `width` and `height` in pixels, and a `camera` object with any of `model`, `lens`, `focalLengthMm`, `aperture`, `shutterSpeedSeconds`, and `iso`. Use numeric values for exposure settings, such as `0.004` for a shutter speed of 1/250 second. The viewer appends the available camera model and exposure settings to the caption.
 
 If a gallery already has web-ready images you manage by hand, run `npm run galleries:sync` to synchronize its filenames with `details.json`. To verify gallery metadata without changing files, run:

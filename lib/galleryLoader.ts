@@ -1,23 +1,20 @@
 import fs from "fs";
 import path from "path";
 import { gallerySlug, normalizeGalleryDetails, readGalleryImageFiles } from "./galleryMetadata.mjs";
-import type { PhotoDetails } from "./galleryMetadata.mjs";
+import type { GalleryDetails, PhotoDetails } from "./galleryMetadata.mjs";
 
 export type Photo = PhotoDetails & {
   src: string;
 };
 
-export type Gallery = {
+export type Gallery = Omit<GalleryDetails, "photos"> & {
   slug: string;   // URL safe
-  title: string;  // Display title
-  subtitle: string;
-  youtube: string;
-  cover: string;
   folder: string; // Actual folder name
   photos: Photo[];
 };
 
 const galleriesDir = path.join(process.cwd(), "public/galleries");
+const galleryMonthFormat = new Intl.DateTimeFormat("en", { month: "short", year: "numeric", timeZone: "UTC" });
 
 function readDetails(folderPath: string, folder: string): unknown {
   const detailsPath = path.join(folderPath, "details.json");
@@ -49,6 +46,15 @@ export function getAllGalleries(): Gallery[] {
 export function getGallery(slug: string): Gallery | null {
   const galleries = getAllGalleries();
   return galleries.find((g) => g.slug === slug) || null;
+}
+
+export function getGalleryCover(gallery: Gallery): Photo | undefined {
+  return gallery.photos.find((photo) => photo.file === gallery.cover) ?? gallery.photos[0];
+}
+
+export function getGalleryDateLabel({ date, location }: Gallery): string {
+  const dateLabel = date && date.length > 4 ? galleryMonthFormat.format(new Date(date)) : date;
+  return [location, dateLabel].filter(Boolean).join(" · ");
 }
 
 function loadGallery(folder: string): Gallery {
