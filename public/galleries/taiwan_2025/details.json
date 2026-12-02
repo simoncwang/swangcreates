@@ -7,27 +7,47 @@
     {
       "file": "P1000387.JPG",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 5424,
+        "height": 8144
+      }
     },
     {
       "file": "P1000399.JPG",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 8144,
+        "height": 5424
+      }
     },
     {
       "file": "P1000690.jpeg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 8144,
+        "height": 5424
+      }
     },
     {
       "file": "P1000707.jpeg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 8144,
+        "height": 5424
+      }
     },
     {
       "file": "red scooter.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 8152,
+        "height": 5432
+      }
     }
   ]
 }

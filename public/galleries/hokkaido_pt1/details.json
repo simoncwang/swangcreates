@@ -7,117 +7,209 @@
     {
       "file": "01.jpg",
       "alt": "",
-      "caption": "Farm Furano — Lumix S1RII, 24mm f/7.1, 1/320s, ISO 80"
+      "caption": "Farm Furano — Lumix S1RII, 24mm f/7.1, 1/320s, ISO 80",
+      "dimensions": {
+        "width": 1261,
+        "height": 840
+      }
     },
     {
       "file": "02.jpg",
       "alt": "",
-      "caption": "Farm Furano — Lumix S1RII, 89mm f/4, 1/100s, ISO 160"
+      "caption": "Farm Furano — Lumix S1RII, 89mm f/4, 1/100s, ISO 160",
+      "dimensions": {
+        "width": 1263,
+        "height": 840
+      }
     },
     {
       "file": "03.jpeg",
       "alt": "",
-      "caption": "Farm Furano — Lumix S1RII, 57mm f/4.5, 1/500s, ISO 80"
+      "caption": "Farm Furano — Lumix S1RII, 57mm f/4.5, 1/500s, ISO 80",
+      "dimensions": {
+        "width": 1263,
+        "height": 840
+      }
     },
     {
       "file": "04.jpg",
       "alt": "",
-      "caption": "Shikisai no Oka — Lumix S1RII, 34mm f/7.1, 1/320s, ISO 80"
+      "caption": "Shikisai no Oka — Lumix S1RII, 34mm f/7.1, 1/320s, ISO 80",
+      "dimensions": {
+        "width": 1263,
+        "height": 842
+      }
     },
     {
       "file": "05.jpg",
       "alt": "",
-      "caption": "Shikisai no Oka — Lumix S1RII, 102mm f/4, 1/250s, ISO 80"
+      "caption": "Shikisai no Oka — Lumix S1RII, 102mm f/4, 1/250s, ISO 80",
+      "dimensions": {
+        "width": 1262,
+        "height": 839
+      }
     },
     {
       "file": "06.jpg",
       "alt": "",
-      "caption": "Blue Pond (Aoi-Ike) — Lumix S1RII, 24mm f/7.1, 1/250s, ISO 80"
+      "caption": "Blue Pond (Aoi-Ike) — Lumix S1RII, 24mm f/7.1, 1/250s, ISO 80",
+      "dimensions": {
+        "width": 559,
+        "height": 841
+      }
     },
     {
       "file": "07.jpg",
       "alt": "",
-      "caption": "Blue Pond (Aoi-Ike) — Lumix S1RII, 53mm f/4.5, 1/125s, ISO 80"
+      "caption": "Blue Pond (Aoi-Ike) — Lumix S1RII, 53mm f/4.5, 1/125s, ISO 80",
+      "dimensions": {
+        "width": 1262,
+        "height": 840
+      }
     },
     {
       "file": "08.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1261,
+        "height": 839
+      }
     },
     {
       "file": "09.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1264,
+        "height": 839
+      }
     },
     {
       "file": "10.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1260,
+        "height": 838
+      }
     },
     {
       "file": "11.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1262,
+        "height": 839
+      }
     },
     {
       "file": "12.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1262,
+        "height": 838
+      }
     },
     {
       "file": "13.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1260,
+        "height": 838
+      }
     },
     {
       "file": "14.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1258,
+        "height": 835
+      }
     },
     {
       "file": "15.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1260,
+        "height": 838
+      }
     },
     {
       "file": "16.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1261,
+        "height": 839
+      }
     },
     {
       "file": "17.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1261,
+        "height": 838
+      }
     },
     {
       "file": "18.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1259,
+        "height": 840
+      }
     },
     {
       "file": "19.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1261,
+        "height": 839
+      }
     },
     {
       "file": "20.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1260,
+        "height": 840
+      }
     },
     {
       "file": "21.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1262,
+        "height": 837
+      }
     },
     {
       "file": "22.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1260,
+        "height": 838
+      }
     },
     {
       "file": "23.jpg",
       "alt": "",
-      "caption": ""
+      "caption": "",
+      "dimensions": {
+        "width": 1261,
+        "height": 837
+      }
     }
   ]
 }

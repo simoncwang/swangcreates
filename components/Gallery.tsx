@@ -4,9 +4,22 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import type { Photo } from "@/lib/galleryLoader";
 
+// Match the gallery grid inside the padded 64rem main element.
+const thumbnailSizes = [
+  "(min-width: 64rem) calc((64rem - 6rem) / 3)",
+  "(min-width: 40rem) calc((100vw - 4.5rem) / 2)",
+  "calc(100vw - 3rem)",
+].join(", ");
+
 export default function GalleryComponent({ photos }: { photos: Photo[] }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
+  const dimensions = selectedPhoto?.dimensions;
+  // The contained image is also limited by the viewer's 80vh height.
+  const viewerSizes = dimensions
+    ? `min(100vw, 64rem, ${(80 * dimensions.width / dimensions.height).toFixed(2)}vh)`
+    : "min(100vw, 64rem)";
 
   const closeModal = useCallback(() => setSelectedIndex(null), []);
 
@@ -36,22 +49,7 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [closeModal, selectedIndex, showNext, showPrev]);
 
-  // Preload adjacent optimized images so arrow navigation feels immediate.
-  useEffect(() => {
-    if (selectedIndex === null || photos.length < 2) return;
-
-    const adjacentIndexes = [
-      (selectedIndex - 1 + photos.length) % photos.length,
-      (selectedIndex + 1) % photos.length,
-    ];
-
-    for (const index of adjacentIndexes) {
-      const image = new window.Image();
-      image.src = `/_next/image?url=${encodeURIComponent(photos[index].src)}&w=1920&q=75`;
-    }
-  }, [photos, selectedIndex]);
-
-   // Touch swipe handlers for mobile
+  // Touch swipe handlers for mobile
   const handleTouchStart = (e: React.TouchEvent) => {
     setTouchStartX(e.touches[0].clientX);
   };
@@ -76,23 +74,22 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
         {photos.map((photo, i) => (
           <div
             key={photo.src}
-            className="overflow-hidden rounded-2xl shadow-md cursor-pointer"
+            className="relative h-64 overflow-hidden rounded-2xl shadow-md cursor-pointer"
             onClick={() => setSelectedIndex(i)}
           >
             <Image
               src={photo.src}
               alt={photo.alt}
-              width={500}
-              height={400}
-              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-              className="object-cover w-full h-64 hover:scale-105 transition-transform"
+              {...(photo.dimensions ?? { fill: true })}
+              sizes={thumbnailSizes}
+              className="object-cover w-full h-full hover:scale-105 transition-transform"
             />
           </div>
         ))}
       </div>
 
       {/* Modal */}
-      {selectedIndex !== null && (
+      {selectedPhoto && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm"
           onClick={closeModal}
@@ -114,19 +111,20 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
             {/* Image */}
             <div className="relative h-[80vh] w-full">
               <Image
-                src={photos[selectedIndex].src}
-                alt={photos[selectedIndex].alt}
+                src={selectedPhoto.src}
+                alt={selectedPhoto.alt}
                 fill
-                priority
-                sizes="100vw"
+                loading="eager"
+                fetchPriority="high"
+                sizes={viewerSizes}
                 className="object-contain"
               />
             </div>
 
             {/* Description below the image */}
-            {photos[selectedIndex].caption && (
+            {selectedPhoto.caption && (
               <p className="mt-4 text-gray-200 text-center text-md max-w-3xl">
-                {photos[selectedIndex].caption}
+                {selectedPhoto.caption}
               </p>
             )}
 
