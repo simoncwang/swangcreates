@@ -10,6 +10,7 @@
   --accent: #475569;
   --accent-hover: #334155;
   --accent-foreground: #ffffff;
+  --journal-matte: #171b20;
 }
 
 [data-theme="light"] {
@@ -49,6 +50,7 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
   --color-journal-ink: var(--journal-ink, var(--foreground));
+  --color-journal-matte: var(--journal-matte);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
@@ -85,21 +87,48 @@ body:has(.photo-journal) {
   --surface: #faf6ee;
   --border: #cfc6b7;
   --journal-ink: #345a77;
+  background-image: url("/paper-grain.png");
 }
 
 [data-theme="dark"] body:has(.photo-journal) {
-  --background: #191a19;
-  --surface: #202220;
-  --border: #404540;
+  --background: var(--journal-matte);
+  --surface: #1e2329;
+  --border: #363f49;
   --journal-ink: #adc7db;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) body:has(.photo-journal) {
-    --background: #191a19;
-    --surface: #202220;
-    --border: #404540;
+    --background: var(--journal-matte);
+    --surface: #1e2329;
+    --border: #363f49;
     --journal-ink: #adc7db;
+  }
+}
+
+.journal-link-label {
+  padding-bottom: 0.15em;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: left bottom;
+  background-repeat: no-repeat;
+  background-size: 0 1px;
+}
+
+.group:is(:hover, :focus-visible) .journal-link-label {
+  background-size: 100% 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .journal-link-label {
+    transition: background-size 180ms ease-out;
+  }
+
+  .journal-link-arrow {
+    transition: translate 180ms ease-out;
+  }
+
+  .group:is(:hover, :focus-visible) .journal-link-arrow {
+    translate: 3px -3px;
   }
 }
 

@@ -1,12 +1,11 @@
 import { ArrowUpRight } from "lucide-react";
-import { Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import GalleryCard from "@/components/GalleryCard";
+import GalleryIndex from "@/components/GalleryIndex";
 import JournalCover from "@/components/JournalCover";
 import { getAllGalleries, getGalleryCover, getGalleryDateLabel } from "@/lib/galleryLoader";
-import { coverFont } from "./fonts";
+import { coverFont, sectionFont } from "./fonts";
 
-const displayFont = Instrument_Serif({ subsets: ["latin"], weight: "400", display: "swap" });
 const galleryPhotoSizes =
   "(min-width: 79rem) 37rem, (min-width: 40rem) calc((100vw - 5rem) / 2), calc(100vw - 3rem)";
 
@@ -34,23 +33,24 @@ export default function HomePage() {
                 {featuredDate && !featuredGallery.title.includes(featuredDate) && `${featuredDate} · `}
                 {featuredPhotoCount} {featuredPhotoCount === 1 ? "photograph" : "photographs"}
               </p>
-              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-journal-ink group-hover:underline group-hover:underline-offset-4">
-                View gallery <ArrowUpRight aria-hidden="true" className="size-4" />
+              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-journal-ink">
+                <span className="journal-link-label">View gallery</span>
+                <ArrowUpRight aria-hidden="true" className="journal-link-arrow size-4" />
               </span>
             </div>
             <JournalCover title={featuredGallery.title} photo={featuredPhoto} titleFont={coverFont.className} />
           </Link>
         </section>
       ) : (
-        <h1 className={`${displayFont.className} text-6xl sm:text-7xl`}>Photography</h1>
+        <h1 className={`${coverFont.className} text-6xl leading-none text-journal-ink uppercase sm:text-7xl`}>Photography</h1>
       )}
 
       {otherGalleries.length > 0 && (
         <section className="border-t border-border pt-7 sm:pt-10" aria-labelledby="galleries-title">
-          <h2 id="galleries-title" className={`${displayFont.className} text-4xl sm:text-5xl`}>
+          <h2 id="galleries-title" className={`${sectionFont.className} text-3xl leading-none sm:text-4xl`}>
             {featuredPhoto ? "More galleries" : "Galleries"}
           </h2>
-          <ul className={`mt-6 grid gap-8 sm:mt-8 ${singleGallery ? "max-w-2xl" : "sm:grid-cols-2"}`}>
+          <GalleryIndex className={`mt-6 grid gap-8 sm:mt-8 ${singleGallery ? "max-w-2xl" : "sm:grid-cols-2"}`}>
             {otherGalleries.map((gallery) => (
               <li key={gallery.slug}>
                 <GalleryCard
@@ -59,7 +59,7 @@ export default function HomePage() {
                 />
               </li>
             ))}
-          </ul>
+          </GalleryIndex>
         </section>
       )}
     </div>

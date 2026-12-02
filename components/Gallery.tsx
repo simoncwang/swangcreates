@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import type { Photo } from "@/lib/galleryLoader";
 import { formatCameraSettings } from "@/lib/cameraSettings";
@@ -16,6 +16,8 @@ const thumbnailSizes = [
 ].join(", ");
 
 const viewerButtonClass = "grid size-11 shrink-0 place-items-center rounded-full bg-black/70 text-white hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+const viewerPhotoMaxRem = 64;
+const arrowGutterRem = 3.25; // A 44px button and 8px of space at the default root size.
 
 export default function GalleryComponent({ photos }: { photos: Photo[] }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -25,6 +27,17 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const gutter = photos.length > 1 ? arrowGutterRem : 0;
+  const photoWidth = `calc(100cqw - ${2 * gutter}rem)`;
+  const tallestRatio = useMemo(() => photos.reduce(
+    (tallest, { dimensions }) => dimensions ? Math.max(tallest, dimensions.height / dimensions.width) : Infinity,
+    0,
+  ), [photos]);
+  const tallestPhotoHeight = Number.isFinite(tallestRatio)
+    ? `min(80dvh, calc(${photoWidth} * ${tallestRatio}))`
+    : "80dvh";
+  // Reserve a fixed frame for the tallest photo plus the controls and details.
+  const viewerFrameHeight = `min(100%, calc(${tallestPhotoHeight} + 8rem))`;
 
   const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
   const cameraSettings = formatCameraSettings(selectedPhoto?.camera);
@@ -32,11 +45,14 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
   const viewerOpen = Boolean(selectedPhoto);
   const dimensions = selectedPhoto?.dimensions ??
     (selectedPhoto?.src === loadedDimensions?.src ? loadedDimensions : undefined);
-  const viewerHeight = dimensions ? `min(80dvh, calc(100cqw * ${dimensions.height / dimensions.width}))` : "80dvh";
-  // Match the padded dialog width and the photo area's 80dvh height limit.
+  const photoHeight = dimensions
+    ? `min(80dvh, calc(${photoWidth} * ${dimensions.height / dimensions.width}))`
+    : "80dvh";
+  // Account for the dialog padding, arrow gutters, and height limit when sizing the image.
+  const viewerWidth = `calc(100vw - ${1.5 + 2 * gutter}rem), ${viewerPhotoMaxRem}rem`;
   const viewerSizes = dimensions
-    ? `min(calc(100vw - 1.5rem), 64rem, ${(80 * dimensions.width / dimensions.height).toFixed(2)}dvh)`
-    : "min(calc(100vw - 1.5rem), 64rem)";
+    ? `min(${viewerWidth}, ${(80 * dimensions.width / dimensions.height).toFixed(2)}dvh)`
+    : `min(${viewerWidth})`;
 
   useEffect(() => {
     const viewer = viewerRef.current;
@@ -139,7 +155,7 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
       <dialog
         ref={viewerRef}
         aria-label="Photo viewer"
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-3 text-white backdrop:bg-[#191a19]"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-3 text-white backdrop:bg-journal-matte"
         onCancel={(event) => {
           event.preventDefault();
           closeViewer();
@@ -150,47 +166,56 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
         onKeyDown={handleViewerKeyDown}
       >
         {selectedPhoto && selectedIndex !== null && (
-          <div className="mx-auto flex h-full w-full max-w-5xl flex-col items-center justify-center gap-3 [container-type:inline-size]">
-            <div className="flex w-full shrink-0 justify-end">
-              <button
-                ref={closeButtonRef}
-                type="button"
-                aria-label="Close photo viewer"
-                className={viewerButtonClass}
-                onClick={closeViewer}
-              >
-                <X aria-hidden="true" className="size-6" />
-              </button>
-            </div>
+          <div
+            className="mx-auto flex h-full w-full flex-col justify-center [container-type:inline-size]"
+            style={{ maxWidth: `${viewerPhotoMaxRem + 2 * gutter}rem` }}
+          >
+            <div
+              className="relative grid min-h-0 w-full grid-rows-[auto_minmax(0,1fr)_auto] gap-3"
+              style={{ height: viewerFrameHeight }}
+            >
+              <div className="mx-auto flex w-full max-w-5xl shrink-0 justify-end">
+                <button
+                  ref={closeButtonRef}
+                  type="button"
+                  aria-label="Close photo viewer"
+                  className={viewerButtonClass}
+                  onClick={closeViewer}
+                >
+                  <X aria-hidden="true" className="size-6" />
+                </button>
+              </div>
 
-            <div className="relative min-h-0 w-full" style={{ height: viewerHeight }}>
               <div
-                className="relative h-full w-full [touch-action:pan-y_pinch-zoom]"
+                className="flex min-h-0 w-full items-center [touch-action:pan-y_pinch-zoom]"
+                style={{ paddingInline: `${gutter}rem` }}
                 onPointerDown={handleSwipeStart}
                 onPointerUp={handleSwipeEnd}
                 onPointerCancel={() => { swipeStart.current = null; }}
               >
-                <Image
-                  src={selectedPhoto.src}
-                  alt={selectedPhoto.alt}
-                  fill
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes={viewerSizes}
-                  className="object-contain"
-                  onLoad={selectedPhoto.dimensions ? undefined : ({ currentTarget: { naturalWidth, naturalHeight } }) => {
-                    if (naturalWidth && naturalHeight) {
-                      setLoadedDimensions({ src: selectedPhoto.src, width: naturalWidth, height: naturalHeight });
-                    }
-                  }}
-                />
+                <div className="relative max-h-full w-full" style={{ height: photoHeight }}>
+                  <Image
+                    src={selectedPhoto.src}
+                    alt={selectedPhoto.alt}
+                    fill
+                    loading="eager"
+                    fetchPriority="high"
+                    sizes={viewerSizes}
+                    className="object-contain"
+                    onLoad={selectedPhoto.dimensions ? undefined : ({ currentTarget: { naturalWidth, naturalHeight } }) => {
+                      if (naturalWidth && naturalHeight) {
+                        setLoadedDimensions({ src: selectedPhoto.src, width: naturalWidth, height: naturalHeight });
+                      }
+                    }}
+                  />
+                </div>
               </div>
               {photos.length > 1 && (
                 <>
                   <button
                     type="button"
                     aria-label="Previous photo"
-                    className={`${viewerButtonClass} absolute left-1 top-1/2 -translate-y-1/2`}
+                    className={`${viewerButtonClass} absolute left-0 top-1/2 -translate-y-1/2 border border-white/20`}
                     onClick={() => movePhoto(-1)}
                   >
                     <ChevronLeft aria-hidden="true" className="size-6" />
@@ -198,44 +223,52 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
                   <button
                     type="button"
                     aria-label="Next photo"
-                    className={`${viewerButtonClass} absolute right-1 top-1/2 -translate-y-1/2`}
+                    className={`${viewerButtonClass} absolute right-0 top-1/2 -translate-y-1/2 border border-white/20`}
                     onClick={() => movePhoto(1)}
                   >
                     <ChevronRight aria-hidden="true" className="size-6" />
                   </button>
                 </>
               )}
-            </div>
 
-            <div className="w-full shrink-0 space-y-3">
-              {selectedPhoto.caption && (
-                <p
-                  ref={captionRef}
-                  tabIndex={0}
-                  className="mx-auto max-h-[20dvh] max-w-3xl overflow-y-auto overscroll-contain rounded-sm text-center text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                >
-                  {selectedPhoto.caption}
-                </p>
-              )}
-              <div className="flex items-start gap-4 border-t border-white/30 pt-2.5 font-mono text-xs leading-relaxed text-gray-200">
-                {cameraSettings.length > 0 && (
-                  <ul aria-label="Camera settings" className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
-                    {cameraSettings.map((setting, index) => (
-                      <li key={index} className="max-w-full wrap-anywhere">
-                        {index > 0 && <span aria-hidden="true" className="mr-3 hidden text-white/50 sm:inline">·</span>}
-                        {setting}
-                      </li>
-                    ))}
-                  </ul>
+              <div className="mx-auto w-full max-w-5xl shrink-0 space-y-3">
+                {selectedPhoto.caption && (
+                  <p
+                    ref={captionRef}
+                    tabIndex={0}
+                    className="mx-auto max-h-[20dvh] max-w-3xl overflow-y-auto overscroll-contain rounded-sm text-center text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  >
+                    {selectedPhoto.caption}
+                  </p>
                 )}
-                <span aria-hidden="true" className="ml-auto shrink-0 whitespace-nowrap tabular-nums">
-                  {String(selectedIndex + 1).padStart(frameDigits, "0")} / {String(photos.length).padStart(frameDigits, "0")}
-                </span>
+                <div className="flex items-start gap-4 border-t border-white/30 pt-2.5 font-mono text-xs leading-relaxed text-gray-200">
+                  {cameraSettings.length > 0 && (
+                    <ul aria-label="Camera settings" className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
+                      {cameraSettings.map((setting, index) => (
+                        <li key={index} className="max-w-full wrap-anywhere">
+                          {index > 0 && <span aria-hidden="true" className="mr-3 hidden text-white/50 sm:inline">·</span>}
+                          {setting}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <span aria-hidden="true" className="ml-auto shrink-0 whitespace-nowrap tabular-nums">
+                    {String(selectedIndex + 1).padStart(frameDigits, "0")} / {String(photos.length).padStart(frameDigits, "0")}
+                  </span>
+                </div>
+                {photos.length > 1 && (
+                  <div aria-hidden="true" className="h-0.5 bg-white/15">
+                    <div
+                      className="h-full bg-[#adc7db] motion-safe:transition-[width] motion-safe:duration-200 motion-safe:ease-out"
+                      style={{ width: `${(selectedIndex + 1) / photos.length * 100}%` }}
+                    />
+                  </div>
+                )}
               </div>
+              <span role="status" className="sr-only">
+                Photo {selectedIndex + 1} of {photos.length}. {selectedPhoto.alt}
+              </span>
             </div>
-            <span role="status" className="sr-only">
-              Photo {selectedIndex + 1} of {photos.length}. {selectedPhoto.alt}
-            </span>
           </div>
         )}
       </dialog>

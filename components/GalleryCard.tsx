@@ -32,7 +32,7 @@ export default function GalleryCard({ gallery, sizes }: { gallery: Gallery; size
           </h3>
           <p className="mt-1.5 font-mono text-xs tracking-[0.04em] text-muted uppercase">{details}</p>
         </div>
-        <ArrowUpRight aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted group-hover:text-foreground" />
+        <ArrowUpRight aria-hidden="true" className="journal-link-arrow mt-1 size-5 shrink-0 text-muted group-hover:text-foreground" />
       </div>
     </Link>
   );
