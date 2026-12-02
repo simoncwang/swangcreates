@@ -73,6 +73,13 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.photo-journal {
+  position: relative;
+  left: 50%;
+  width: min(76rem, calc(100vw - 3rem));
+  translate: -50% 0;
+}
+
 body:has(.photo-journal) {
   --background: #f5f0e7;
   --surface: #faf6ee;

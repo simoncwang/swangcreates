@@ -1,12 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
-import { Barlow_Condensed, Instrument_Serif } from "next/font/google";
+import { Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import GalleryCard from "@/components/GalleryCard";
 import JournalCover from "@/components/JournalCover";
 import { getAllGalleries, getGalleryCover, getGalleryDateLabel } from "@/lib/galleryLoader";
+import { coverFont } from "./fonts";
 
 const displayFont = Instrument_Serif({ subsets: ["latin"], weight: "400", display: "swap" });
-const coverFont = Barlow_Condensed({ subsets: ["latin"], weight: "800", display: "swap" });
 const galleryPhotoSizes =
   "(min-width: 79rem) 37rem, (min-width: 40rem) calc((100vw - 5rem) / 2), calc(100vw - 3rem)";
 
@@ -22,7 +22,7 @@ export default function HomePage() {
   const singleGallery = otherGalleries.length === 1;
 
   return (
-    <div className="photo-journal relative left-1/2 w-[min(76rem,calc(100vw-3rem))] -translate-x-1/2 space-y-16 py-5 sm:space-y-20 sm:py-8 lg:py-10">
+    <div className="photo-journal space-y-16 py-5 sm:space-y-20 sm:py-8 lg:py-10">
       {featuredGallery && featuredPhoto ? (
         <section aria-labelledby="featured-title">
           <Link

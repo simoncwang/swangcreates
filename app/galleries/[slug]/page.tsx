@@ -1,8 +1,9 @@
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getAllGalleries, getGallery } from "@/lib/galleryLoader";
+import { coverFont } from "@/app/fonts";
 import GalleryComponent from "@/components/Gallery";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faYoutube } from "@fortawesome/free-brands-svg-icons";
+import { getAllGalleries, getGallery, getGalleryDateLabel } from "@/lib/galleryLoader";
 
 export async function generateStaticParams() {
   return getAllGalleries().map((g) => ({ slug: g.slug }));
@@ -14,23 +15,45 @@ export default async function GalleryPage({ params }: { params: Promise<{ slug: 
 
   if (!gallery) return notFound();
 
+  const photoCount = gallery.photos.length;
+  const galleryDetails = [
+    getGalleryDateLabel(gallery),
+    `${photoCount} ${photoCount === 1 ? "photograph" : "photographs"}`,
+  ].filter(Boolean).join(" · ");
+
   return (
-    <section className="space-y-8">
-      <div className="pt-4">
-        <h2 className="text-3xl font-bold">{gallery.title}</h2>
-        <h3 className="pt-2 text-md text-muted">{gallery.subtitle}</h3>
-        {gallery.youtube && (
-          <a
-            href={gallery.youtube}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 mt-4 px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-accent-foreground font-semibold transition-colors"
+    <section className="photo-journal space-y-5 py-3 sm:space-y-7 sm:py-5" aria-labelledby="gallery-title">
+      <header>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 border-y border-border sm:mb-6">
+          <Link
+            href="/"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-journal-ink hover:underline hover:underline-offset-4"
           >
-            <FontAwesomeIcon icon={faYoutube} className="w-5 h-5" />
-            <span>Watch on YouTube</span>
-          </a>
+            <ArrowLeft aria-hidden="true" className="size-4" />
+            Back to galleries
+          </Link>
+          {gallery.youtube && (
+            <a
+              href={gallery.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-journal-ink hover:underline hover:underline-offset-4"
+            >
+              Watch trip video <ArrowUpRight aria-hidden="true" className="size-4" />
+            </a>
+          )}
+        </div>
+        <p className="mb-2 font-mono text-xs tracking-[0.08em] text-muted uppercase">{galleryDetails}</p>
+        <h1
+          id="gallery-title"
+          className={`${coverFont.className} text-[clamp(2rem,4.7vw,3.5rem)] leading-[0.9] tracking-[-0.015em] text-balance text-journal-ink wrap-anywhere uppercase`}
+        >
+          {gallery.title}
+        </h1>
+        {gallery.subtitle && (
+          <p className="mt-3 text-sm leading-relaxed text-muted">{gallery.subtitle}</p>
         )}
-      </div>
+      </header>
 
       <GalleryComponent photos={gallery.photos} />
     </section>

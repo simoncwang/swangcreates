@@ -7,11 +7,12 @@ import type { KeyboardEvent, PointerEvent } from "react";
 import type { Photo } from "@/lib/galleryLoader";
 import { formatCameraSettings } from "@/lib/cameraSettings";
 
-// Match the gallery grid inside the padded 64rem main element.
+// Match the two- and three-column grids within the journal margins.
 const thumbnailSizes = [
-  "(min-width: 64rem) calc((64rem - 6rem) / 3)",
-  "(min-width: 40rem) calc((100vw - 4.5rem) / 2)",
-  "calc(100vw - 3rem)",
+  "(min-width: 79rem) 24rem",
+  "(min-width: 64rem) calc((100vw - 7rem) / 3)",
+  "(min-width: 40rem) calc((100vw - 4rem) / 2)",
+  "calc((100vw - 3.75rem) / 2)",
 ].join(", ");
 
 const viewerButtonClass = "grid size-11 shrink-0 place-items-center rounded-full bg-black/70 text-white hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
@@ -114,15 +115,14 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
 
   return (
     <>
-      {/* Thumbnail Grid */}
-      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-8">
         {photos.map((photo, i) => (
           <button
             key={photo.src}
             type="button"
             aria-label={`View ${photo.alt} (photo ${i + 1} of ${photos.length})`}
             aria-haspopup="dialog"
-            className="relative block h-64 w-full cursor-pointer overflow-hidden rounded-2xl shadow-md focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="group relative block aspect-[3/2] w-full cursor-pointer overflow-hidden bg-surface focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
             onClick={(event) => openViewer(i, event.currentTarget)}
           >
             <Image
@@ -130,7 +130,7 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
               alt={photo.alt}
               {...(photo.dimensions ?? { fill: true })}
               sizes={thumbnailSizes}
-              className="object-cover w-full h-full hover:scale-105 transition-transform"
+              className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
             />
           </button>
         ))}
@@ -139,7 +139,7 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
       <dialog
         ref={viewerRef}
         aria-label="Photo viewer"
-        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-3 text-white backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-3 text-white backdrop:bg-[#191a19]"
         onCancel={(event) => {
           event.preventDefault();
           closeViewer();
