@@ -9,7 +9,7 @@
     {
       "file": "01.jpg",
       "alt": "",
-      "caption": "Farm Furano — Lumix S1RII, 24mm f/7.1, 1/320s, ISO 80",
+      "caption": "",
       "dimensions": {
         "width": 1261,
         "height": 840
@@ -18,7 +18,7 @@
     {
       "file": "02.jpg",
       "alt": "",
-      "caption": "Farm Furano — Lumix S1RII, 89mm f/4, 1/100s, ISO 160",
+      "caption": "",
       "dimensions": {
         "width": 1263,
         "height": 840
@@ -27,7 +27,7 @@
     {
       "file": "03.jpeg",
       "alt": "",
-      "caption": "Farm Furano — Lumix S1RII, 57mm f/4.5, 1/500s, ISO 80",
+      "caption": "",
       "dimensions": {
         "width": 1263,
         "height": 840
@@ -36,7 +36,7 @@
     {
       "file": "04.jpg",
       "alt": "",
-      "caption": "Shikisai no Oka — Lumix S1RII, 34mm f/7.1, 1/320s, ISO 80",
+      "caption": "",
       "dimensions": {
         "width": 1263,
         "height": 842
@@ -45,7 +45,7 @@
     {
       "file": "05.jpg",
       "alt": "",
-      "caption": "Shikisai no Oka — Lumix S1RII, 102mm f/4, 1/250s, ISO 80",
+      "caption": "",
       "dimensions": {
         "width": 1262,
         "height": 839
@@ -54,7 +54,7 @@
     {
       "file": "06.jpg",
       "alt": "",
-      "caption": "Blue Pond (Aoi-Ike) — Lumix S1RII, 24mm f/7.1, 1/250s, ISO 80",
+      "caption": "",
       "dimensions": {
         "width": 559,
         "height": 841
@@ -63,7 +63,7 @@
     {
       "file": "07.jpg",
       "alt": "",
-      "caption": "Blue Pond (Aoi-Ike) — Lumix S1RII, 53mm f/4.5, 1/125s, ISO 80",
+      "caption": "",
       "dimensions": {
         "width": 1262,
         "height": 840
@@ -99,10 +99,18 @@
     {
       "file": "11.jpg",
       "alt": "",
-      "caption": "",
+      "caption": "Farm Furano",
       "dimensions": {
         "width": 1262,
         "height": 839
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 24,
+        "aperture": 7.1,
+        "shutterSpeedSeconds": 0.003125,
+        "iso": 80
       }
     },
     {
@@ -117,28 +125,52 @@
     {
       "file": "13.jpg",
       "alt": "",
-      "caption": "",
+      "caption": "Farm Furano",
       "dimensions": {
         "width": 1260,
         "height": 838
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 89,
+        "aperture": 4,
+        "shutterSpeedSeconds": 0.01,
+        "iso": 160
       }
     },
     {
       "file": "14.jpg",
       "alt": "",
-      "caption": "",
+      "caption": "Farm Furano",
       "dimensions": {
         "width": 1258,
         "height": 835
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 57,
+        "aperture": 4.5,
+        "shutterSpeedSeconds": 0.002,
+        "iso": 80
       }
     },
     {
       "file": "15.jpg",
       "alt": "",
-      "caption": "",
+      "caption": "Shikisai no Oka",
       "dimensions": {
         "width": 1260,
         "height": 838
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 34,
+        "aperture": 7.1,
+        "shutterSpeedSeconds": 0.003125,
+        "iso": 80
       }
     },
     {
@@ -153,10 +185,18 @@
     {
       "file": "17.jpg",
       "alt": "",
-      "caption": "",
+      "caption": "Shikisai no Oka",
       "dimensions": {
         "width": 1261,
         "height": 838
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 102,
+        "aperture": 4,
+        "shutterSpeedSeconds": 0.004,
+        "iso": 80
       }
     },
     {
@@ -207,10 +247,18 @@
     {
       "file": "23.jpg",
       "alt": "",
-      "caption": "",
+      "caption": "Blue Pond (Aoi-Ike)",
       "dimensions": {
         "width": 1261,
         "height": 837
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 53,
+        "aperture": 4.5,
+        "shutterSpeedSeconds": 0.008,
+        "iso": 80
       }
     }
   ]

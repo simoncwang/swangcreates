@@ -12,6 +12,14 @@
       "dimensions": {
         "width": 5424,
         "height": 8144
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 24,
+        "aperture": 4,
+        "shutterSpeedSeconds": 0.016666666666666666,
+        "iso": 100
       }
     },
     {
@@ -21,6 +29,14 @@
       "dimensions": {
         "width": 8144,
         "height": 5424
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 73,
+        "aperture": 4,
+        "shutterSpeedSeconds": 0.008,
+        "iso": 80
       }
     },
     {
@@ -30,6 +46,14 @@
       "dimensions": {
         "width": 8144,
         "height": 5424
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 56,
+        "aperture": 4,
+        "shutterSpeedSeconds": 0.016666666666666666,
+        "iso": 400
       }
     },
     {
@@ -39,6 +63,14 @@
       "dimensions": {
         "width": 8144,
         "height": 5424
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 35,
+        "aperture": 22,
+        "shutterSpeedSeconds": 0.3125,
+        "iso": 6400
       }
     },
     {
@@ -48,6 +80,14 @@
       "dimensions": {
         "width": 8152,
         "height": 5432
+      },
+      "camera": {
+        "model": "DC-S1RM2",
+        "lens": "LUMIX S 24-105/F4",
+        "focalLengthMm": 24,
+        "aperture": 4,
+        "shutterSpeedSeconds": 0.0125,
+        "iso": 80
       }
     }
   ]
