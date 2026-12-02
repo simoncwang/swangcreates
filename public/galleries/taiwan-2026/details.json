@@ -74,23 +74,6 @@
       }
     },
     {
-      "file": "img-5869.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1350
-      },
-      "camera": {
-        "model": "iPhone 16 Pro",
-        "lens": "iPhone 16 Pro back triple camera 6.765mm f/1.78",
-        "focalLengthMm": 6.764999865652793,
-        "aperture": 1.7799999713880652,
-        "shutterSpeedSeconds": 0.016666666666666666,
-        "iso": 250
-      }
-    },
-    {
       "file": "img-5870.webp",
       "alt": "",
       "caption": "",
@@ -207,23 +190,6 @@
         "aperture": 1.7799999713880652,
         "shutterSpeedSeconds": 0.008333333333333333,
         "iso": 160
-      }
-    },
-    {
-      "file": "img-5929.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1350,
-        "height": 2400
-      },
-      "camera": {
-        "model": "iPhone 16 Pro",
-        "lens": "iPhone 16 Pro back triple camera 6.765mm f/1.78",
-        "focalLengthMm": 6.764999865652793,
-        "aperture": 1.7799999713880652,
-        "shutterSpeedSeconds": 0.008333333333333333,
-        "iso": 200
       }
     },
     {
@@ -652,23 +618,6 @@
       }
     },
     {
-      "file": "p1011877.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.003125,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011878.webp",
       "alt": "",
       "caption": "",
@@ -699,23 +648,6 @@
         "focalLengthMm": 35,
         "aperture": 2.8,
         "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011880.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.2,
-        "shutterSpeedSeconds": 0.008,
         "iso": 80
       }
     },
@@ -941,23 +873,6 @@
       }
     },
     {
-      "file": "p1011894.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1598,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.005,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011895.webp",
       "alt": "",
       "caption": "",
@@ -976,23 +891,6 @@
     },
     {
       "file": "p1011896.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.003125,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011897.webp",
       "alt": "",
       "caption": "",
       "dimensions": {
@@ -1145,23 +1043,6 @@
       }
     },
     {
-      "file": "p1011907.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.016666666666666666,
-        "iso": 400
-      }
-    },
-    {
       "file": "p1011908.webp",
       "alt": "",
       "caption": "",
@@ -1175,23 +1056,6 @@
         "focalLengthMm": 35,
         "aperture": 2.2,
         "shutterSpeedSeconds": 0.008,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011909.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.002,
         "iso": 80
       }
     },
@@ -1349,23 +1213,6 @@
       }
     },
     {
-      "file": "p1011921.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2,
-        "shutterSpeedSeconds": 0.008,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011922.webp",
       "alt": "",
       "caption": "",
@@ -1380,40 +1227,6 @@
         "aperture": 2.2,
         "shutterSpeedSeconds": 0.008,
         "iso": 80
-      }
-    },
-    {
-      "file": "p1011923.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1598,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.008,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011927.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1598,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.016666666666666666,
-        "iso": 125
       }
     },
     {
@@ -1502,40 +1315,6 @@
       }
     },
     {
-      "file": "p1011933.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.01,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011934.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.01,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011935.webp",
       "alt": "",
       "caption": "",
@@ -1549,57 +1328,6 @@
         "focalLengthMm": 35,
         "aperture": 2,
         "shutterSpeedSeconds": 0.008,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011936.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.008,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011937.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.0125,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011938.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.0125,
         "iso": 80
       }
     },
@@ -1668,23 +1396,6 @@
         "focalLengthMm": 35,
         "aperture": 1.8,
         "shutterSpeedSeconds": 0.01,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011944.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1598,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.2,
-        "shutterSpeedSeconds": 0.00625,
         "iso": 80
       }
     },
@@ -1808,23 +1519,6 @@
       }
     },
     {
-      "file": "p1011955.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 5,
-        "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011958.webp",
       "alt": "",
       "caption": "",
@@ -1842,23 +1536,6 @@
       }
     },
     {
-      "file": "p1011959.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 5,
-        "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011960.webp",
       "alt": "",
       "caption": "",
@@ -1872,23 +1549,6 @@
         "focalLengthMm": 35,
         "aperture": 5,
         "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011961.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4,
-        "shutterSpeedSeconds": 0.002,
         "iso": 80
       }
     },
@@ -1995,91 +1655,6 @@
       }
     },
     {
-      "file": "p1011969.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.2,
-        "shutterSpeedSeconds": 0.003125,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011970.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011971.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.005,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011972.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011973.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011974.webp",
       "alt": "",
       "caption": "",
@@ -2093,23 +1668,6 @@
         "focalLengthMm": 35,
         "aperture": 4.5,
         "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011975.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.0015625,
         "iso": 80
       }
     },
@@ -2144,23 +1702,6 @@
         "focalLengthMm": 35,
         "aperture": 4,
         "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011984.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1598,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.5,
-        "shutterSpeedSeconds": 0.0012499999720602967,
         "iso": 80
       }
     },
@@ -2216,23 +1757,6 @@
       }
     },
     {
-      "file": "p1011988.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011989.webp",
       "alt": "",
       "caption": "",
@@ -2263,23 +1787,6 @@
         "focalLengthMm": 35,
         "aperture": 4,
         "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011991.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.5,
-        "shutterSpeedSeconds": 0.005,
         "iso": 80
       }
     },
@@ -2352,57 +1859,6 @@
       }
     },
     {
-      "file": "p1011996.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011997.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1011998.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.2,
-        "shutterSpeedSeconds": 0.003125,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1011999.webp",
       "alt": "",
       "caption": "",
@@ -2454,57 +1910,6 @@
       }
     },
     {
-      "file": "p1012002.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012003.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.003125,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012004.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012005.webp",
       "alt": "",
       "caption": "",
@@ -2522,40 +1927,6 @@
       }
     },
     {
-      "file": "p1012006.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.2,
-        "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012007.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012008.webp",
       "alt": "",
       "caption": "",
@@ -2569,23 +1940,6 @@
         "focalLengthMm": 35,
         "aperture": 4,
         "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012009.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4,
-        "shutterSpeedSeconds": 0.0015625,
         "iso": 80
       }
     },
@@ -2619,23 +1973,6 @@
         "lens": "LUMIX S 35/F1.8",
         "focalLengthMm": 35,
         "aperture": 4,
-        "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012012.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
         "shutterSpeedSeconds": 0.002,
         "iso": 80
       }
@@ -2675,74 +2012,6 @@
       }
     },
     {
-      "file": "p1012015.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 5,
-        "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012016.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012017.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012019.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012020.webp",
       "alt": "",
       "caption": "",
@@ -2773,23 +2042,6 @@
         "focalLengthMm": 35,
         "aperture": 5.6,
         "shutterSpeedSeconds": 0.001,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012022.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 5,
-        "shutterSpeedSeconds": 0.0015625,
         "iso": 80
       }
     },
@@ -2845,40 +2097,6 @@
       }
     },
     {
-      "file": "p1012028.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 5,
-        "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012029.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 5,
-        "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012030.webp",
       "alt": "",
       "caption": "",
@@ -2913,40 +2131,6 @@
       }
     },
     {
-      "file": "p1012034.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012038.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4,
-        "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012039.webp",
       "alt": "",
       "caption": "",
@@ -2964,46 +2148,12 @@
       }
     },
     {
-      "file": "p1012040.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.0015625,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012041.webp",
       "alt": "",
       "caption": "",
       "dimensions": {
         "width": 2400,
         "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4.5,
-        "shutterSpeedSeconds": 0.002,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012042.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
       },
       "camera": {
         "model": "DC-S1RM2",
@@ -3049,23 +2199,6 @@
       }
     },
     {
-      "file": "p1012046.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012047.webp",
       "alt": "",
       "caption": "",
@@ -3100,40 +2233,6 @@
       }
     },
     {
-      "file": "p1012049.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1598,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 4,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012050.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1598,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012051.webp",
       "alt": "",
       "caption": "",
@@ -3151,23 +2250,6 @@
       }
     },
     {
-      "file": "p1012052.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012053.webp",
       "alt": "",
       "caption": "",
@@ -3181,23 +2263,6 @@
         "focalLengthMm": 35,
         "aperture": 3.5,
         "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012054.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.5,
-        "shutterSpeedSeconds": 0.003125,
         "iso": 80
       }
     },
@@ -3236,23 +2301,6 @@
       }
     },
     {
-      "file": "p1012057.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 3.2,
-        "shutterSpeedSeconds": 0.003125,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012058.webp",
       "alt": "",
       "caption": "",
@@ -3270,74 +2318,6 @@
       }
     },
     {
-      "file": "p1012060.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012061.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1600
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012062.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1600,
-        "height": 2400
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012063.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1920,
-        "height": 1280
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012064.webp",
       "alt": "",
       "caption": "",
@@ -3351,40 +2331,6 @@
         "focalLengthMm": 35,
         "aperture": 3.2,
         "shutterSpeedSeconds": 0.0025,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012065.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1280,
-        "height": 1920
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.5,
-        "shutterSpeedSeconds": 0.004,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012066.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 1920,
-        "height": 1280
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.8,
-        "shutterSpeedSeconds": 0.004,
         "iso": 80
       }
     },
@@ -3423,23 +2369,6 @@
       }
     },
     {
-      "file": "p1012069.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 2.2,
-        "shutterSpeedSeconds": 0.00625,
-        "iso": 80
-      }
-    },
-    {
       "file": "p1012070.webp",
       "alt": "",
       "caption": "",
@@ -3453,23 +2382,6 @@
         "focalLengthMm": 35,
         "aperture": 2.2,
         "shutterSpeedSeconds": 0.00625,
-        "iso": 80
-      }
-    },
-    {
-      "file": "p1012071.webp",
-      "alt": "",
-      "caption": "",
-      "dimensions": {
-        "width": 2400,
-        "height": 1598
-      },
-      "camera": {
-        "model": "DC-S1RM2",
-        "lens": "LUMIX S 35/F1.8",
-        "focalLengthMm": 35,
-        "aperture": 1.8,
-        "shutterSpeedSeconds": 0.01,
         "iso": 80
       }
     },
