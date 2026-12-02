@@ -10,9 +10,7 @@ const galleryPhotoSizes =
   "(min-width: 79rem) 37rem, (min-width: 40rem) calc((100vw - 5rem) / 2), calc(100vw - 3rem)";
 
 export default function HomePage() {
-  const galleries = getAllGalleries().sort((a, b) =>
-    (b.date ?? "").localeCompare(a.date ?? "") || a.title.localeCompare(b.title)
-  );
+  const galleries = getAllGalleries();
   const featuredGallery = galleries.find((gallery) => gallery.photos.length > 0);
   const featuredPhoto = featuredGallery && getGalleryCover(featuredGallery);
   const featuredDate = featuredGallery && getGalleryDateLabel(featuredGallery);

@@ -40,12 +40,9 @@ export function getAllGalleries(): Gallery[] {
     fs.statSync(path.join(galleriesDir, f)).isDirectory()
   );
 
-  return folders.map((folder) => loadGallery(folder));
-}
-
-export function getGallery(slug: string): Gallery | null {
-  const galleries = getAllGalleries();
-  return galleries.find((g) => g.slug === slug) || null;
+  return folders.map((folder) => loadGallery(folder)).sort((a, b) =>
+    (b.date ?? "").localeCompare(a.date ?? "") || a.title.localeCompare(b.title)
+  );
 }
 
 export function getGalleryCover(gallery: Gallery): Photo | undefined {

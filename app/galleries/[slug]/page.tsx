@@ -1,9 +1,10 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { coverFont } from "@/app/fonts";
+import { coverFont, sectionFont } from "@/app/fonts";
 import GalleryComponent from "@/components/Gallery";
-import { getAllGalleries, getGallery, getGalleryDateLabel } from "@/lib/galleryLoader";
+import GalleryCard from "@/components/GalleryCard";
+import { getAllGalleries, getGalleryDateLabel } from "@/lib/galleryLoader";
 
 export async function generateStaticParams() {
   return getAllGalleries().map((g) => ({ slug: g.slug }));
@@ -11,10 +12,14 @@ export async function generateStaticParams() {
 
 export default async function GalleryPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const gallery = getGallery(slug);
+  const galleries = getAllGalleries();
+  const galleryIndex = galleries.findIndex((entry) => entry.slug === slug);
+  const gallery = galleries[galleryIndex];
 
   if (!gallery) return notFound();
 
+  const nextGallery = [...galleries.slice(galleryIndex + 1), ...galleries.slice(0, galleryIndex)]
+    .find((entry) => entry.photos.length > 0);
   const photoCount = gallery.photos.length;
   const galleryDetails = [
     getGalleryDateLabel(gallery),
@@ -56,6 +61,17 @@ export default async function GalleryPage({ params }: { params: Promise<{ slug: 
       </header>
 
       <GalleryComponent photos={gallery.photos} />
+
+      {nextGallery && (
+        <section className="mt-12 border-t border-border pt-6 sm:mt-16 sm:pt-8" aria-labelledby="next-gallery-title">
+          <h2 id="next-gallery-title" className={`${sectionFont.className} text-3xl leading-none sm:text-4xl`}>
+            Next gallery
+          </h2>
+          <div className="mt-5 max-w-lg">
+            <GalleryCard gallery={nextGallery} sizes="min(32rem, calc(100vw - 3rem))" />
+          </div>
+        </section>
+      )}
     </section>
   );
 }
