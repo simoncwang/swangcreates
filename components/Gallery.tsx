@@ -1,7 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 import type { Photo } from "@/lib/galleryLoader";
 
 // Match the gallery grid inside the padded 64rem main element.
@@ -11,71 +13,111 @@ const thumbnailSizes = [
   "calc(100vw - 3rem)",
 ].join(", ");
 
+const viewerButtonClass = "grid size-11 shrink-0 place-items-center rounded-full bg-black/70 text-white hover:bg-black/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+
 export default function GalleryComponent({ photos }: { photos: Photo[] }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const viewerRef = useRef<HTMLDialogElement>(null);
+  const openerRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const captionRef = useRef<HTMLParagraphElement>(null);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+
   const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
+  const viewerOpen = Boolean(selectedPhoto);
   const dimensions = selectedPhoto?.dimensions;
-  // The contained image is also limited by the viewer's 80vh height.
+  // Match the padded dialog width and the photo area's 80dvh height limit.
   const viewerSizes = dimensions
-    ? `min(100vw, 64rem, ${(80 * dimensions.width / dimensions.height).toFixed(2)}vh)`
-    : "min(100vw, 64rem)";
+    ? `min(calc(100vw - 1.5rem), 64rem, ${(80 * dimensions.width / dimensions.height).toFixed(2)}dvh)`
+    : "min(calc(100vw - 1.5rem), 64rem)";
 
-  const closeModal = useCallback(() => setSelectedIndex(null), []);
-
-  const showPrev = useCallback(() => {
-    setSelectedIndex((currentIndex) => {
-      if (currentIndex === null) return null;
-      return (currentIndex - 1 + photos.length) % photos.length;
-    });
-  }, [photos.length]);
-
-  const showNext = useCallback(() => {
-    setSelectedIndex((currentIndex) => {
-      if (currentIndex === null) return null;
-      return (currentIndex + 1) % photos.length;
-    });
-  }, [photos.length]);
-
-  // Keyboard navigation
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (selectedIndex === null) return;
-      if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowLeft") showPrev();
-      if (e.key === "ArrowRight") showNext();
+    const viewer = viewerRef.current;
+    if (!viewerOpen || !viewer) return;
+
+    if (!viewer.open) viewer.showModal();
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previousOverflow;
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [closeModal, selectedIndex, showNext, showPrev]);
+  }, [viewerOpen]);
 
-  // Touch swipe handlers for mobile
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStartX(e.touches[0].clientX);
-  };
+  function openViewer(index: number, opener: HTMLButtonElement) {
+    openerRef.current = opener;
+    setSelectedIndex(index);
+  }
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX === null) return;
-    const touchEndX = e.changedTouches[0].clientX;
-    const deltaX = touchEndX - touchStartX;
+  function closeViewer() {
+    viewerRef.current?.close();
+    swipeStart.current = null;
+    setSelectedIndex(null);
+    openerRef.current?.focus({ preventScroll: true });
+  }
 
-    if (deltaX > 50) {
-      showPrev(); // swipe right → previous
-    } else if (deltaX < -50) {
-      showNext(); // swipe left → next
+  function movePhoto(offset: number) {
+    if (photos.length < 2) return;
+    if (document.activeElement === captionRef.current) closeButtonRef.current?.focus();
+
+    setSelectedIndex((currentIndex) => {
+      if (currentIndex === null) return null;
+      return (currentIndex + offset + photos.length) % photos.length;
+    });
+  }
+
+  function handleViewerKeyDown(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+
+    if (event.key === "Tab") {
+      // Keep focus in the dialog when the browser would tab to its own controls.
+      const stops = event.currentTarget.querySelectorAll<HTMLElement>("button, [tabindex='0']");
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      if (event.target === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first)?.focus();
+      }
+      return;
     }
-    setTouchStartX(null);
-  };
+
+    if (!event.shiftKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+      event.preventDefault();
+      movePhoto(event.key === "ArrowLeft" ? -1 : 1);
+    }
+  }
+
+  function handleSwipeStart(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "touch" && event.isPrimary) {
+      swipeStart.current = { x: event.clientX, y: event.clientY };
+    }
+  }
+
+  function handleSwipeEnd(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch" || !event.isPrimary) return;
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+
+    const deltaX = event.clientX - start.x;
+    const deltaY = event.clientY - start.y;
+    if (Math.abs(deltaX) > 50 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      movePhoto(deltaX > 0 ? -1 : 1);
+    }
+  }
 
   return (
     <>
       {/* Thumbnail Grid */}
       <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
         {photos.map((photo, i) => (
-          <div
+          <button
             key={photo.src}
-            className="relative h-64 overflow-hidden rounded-2xl shadow-md cursor-pointer"
-            onClick={() => setSelectedIndex(i)}
+            type="button"
+            aria-label={`View ${photo.alt} (photo ${i + 1} of ${photos.length})`}
+            aria-haspopup="dialog"
+            className="relative block h-64 w-full cursor-pointer overflow-hidden rounded-2xl shadow-md focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            onClick={(event) => openViewer(i, event.currentTarget)}
           >
             <Image
               src={photo.src}
@@ -84,75 +126,91 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
               sizes={thumbnailSizes}
               className="object-cover w-full h-full hover:scale-105 transition-transform"
             />
-          </div>
+          </button>
         ))}
       </div>
 
-      {/* Modal */}
-      {selectedPhoto && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm"
-          onClick={closeModal}
-        >
-          <div
-            className="relative max-w-5xl w-full flex flex-col items-center" 
-            onClick={(e) => e.stopPropagation()}
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            {/* Close button */}
-            <button
-              className="absolute p-6 -top-12 -right-12 text-white text-xl bg-black/40 hover:bg-black/70 rounded-full w-10 h-10 flex items-center justify-center"
-              onClick={closeModal}
-            >
-              ✕
-            </button>
-
-            {/* Image */}
-            <div className="relative h-[80vh] w-full">
-              <Image
-                src={selectedPhoto.src}
-                alt={selectedPhoto.alt}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes={viewerSizes}
-                className="object-contain"
-              />
+      <dialog
+        ref={viewerRef}
+        aria-label="Photo viewer"
+        className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-transparent p-3 text-white backdrop:bg-black/70 backdrop:backdrop-blur-sm"
+        onCancel={(event) => {
+          event.preventDefault();
+          closeViewer();
+        }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeViewer();
+        }}
+        onKeyDown={handleViewerKeyDown}
+      >
+        {selectedPhoto && (
+          <div className="mx-auto flex h-full w-full max-w-5xl flex-col items-center justify-center gap-3">
+            <div className="flex w-full shrink-0 justify-end">
+              <button
+                ref={closeButtonRef}
+                type="button"
+                aria-label="Close photo viewer"
+                className={viewerButtonClass}
+                onClick={closeViewer}
+              >
+                <X aria-hidden="true" className="size-6" />
+              </button>
             </div>
 
-            {/* Description below the image */}
+            <div className="relative h-[80dvh] min-h-0 w-full">
+              <div
+                className="relative h-full w-full [touch-action:pan-y_pinch-zoom]"
+                onPointerDown={handleSwipeStart}
+                onPointerUp={handleSwipeEnd}
+                onPointerCancel={() => { swipeStart.current = null; }}
+              >
+                <Image
+                  src={selectedPhoto.src}
+                  alt={selectedPhoto.alt}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes={viewerSizes}
+                  className="object-contain"
+                />
+              </div>
+              {photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous photo"
+                    className={`${viewerButtonClass} absolute left-1 top-1/2 -translate-y-1/2`}
+                    onClick={() => movePhoto(-1)}
+                  >
+                    <ChevronLeft aria-hidden="true" className="size-6" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next photo"
+                    className={`${viewerButtonClass} absolute right-1 top-1/2 -translate-y-1/2`}
+                    onClick={() => movePhoto(1)}
+                  >
+                    <ChevronRight aria-hidden="true" className="size-6" />
+                  </button>
+                </>
+              )}
+            </div>
+
             {selectedPhoto.caption && (
-              <p className="mt-4 text-gray-200 text-center text-md max-w-3xl">
+              <p
+                ref={captionRef}
+                tabIndex={0}
+                className="max-h-[20dvh] max-w-3xl shrink-0 overflow-y-auto overscroll-contain rounded-sm text-center text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
                 {selectedPhoto.caption}
               </p>
             )}
-
-            {/* Arrows (still relative to image edges) */}
-            <button
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-full
-                        text-white bg-black/40 hover:bg-black/70 
-                        rounded-full w-12 h-12 flex items-center justify-center"
-              onClick={showPrev}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </button>
-
-            <button
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-full 
-                        text-white bg-black/40 hover:bg-black/70 
-                        rounded-full w-12 h-12 flex items-center justify-center"
-              onClick={showNext}
-            >
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="w-6 h-6">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
+            <span role="status" className="sr-only">
+              Photo {(selectedIndex ?? 0) + 1} of {photos.length}. {selectedPhoto.alt}
+            </span>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </>
   );
 }
