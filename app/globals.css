@@ -48,8 +48,9 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
+  --color-journal-ink: var(--journal-ink, var(--foreground));
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: var(--font-geist-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,4 +71,79 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+body:has(.photo-journal) {
+  --background: #f5f0e7;
+  --surface: #faf6ee;
+  --border: #cfc6b7;
+  --journal-ink: #345a77;
+}
+
+[data-theme="dark"] body:has(.photo-journal) {
+  --background: #191a19;
+  --surface: #202220;
+  --border: #404540;
+  --journal-ink: #adc7db;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) body:has(.photo-journal) {
+    --background: #191a19;
+    --surface: #202220;
+    --border: #404540;
+    --journal-ink: #adc7db;
+  }
+}
+
+.journal-cover {
+  container-type: inline-size;
+  --cover-overlap: clamp(0.9rem, 2.15vw, 2rem);
+  --cover-frame-ratio: 1.333333;
+  --cover-frame-height: calc(100cqw / var(--cover-frame-ratio) + var(--cover-overlap));
+}
+
+@media (min-width: 40rem) {
+  .journal-cover {
+    --cover-frame-ratio: 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .journal-cover {
+    --cover-frame-ratio: 2.25;
+  }
+}
+
+.journal-cover-title {
+  position: relative;
+  z-index: 1;
+}
+
+.journal-cover-photo {
+  height: var(--cover-frame-height);
+  margin-top: calc(-1 * var(--cover-overlap));
+  clip-path: inset(calc(var(--cover-overlap) - clamp(5px, 0.6vw, 9px)) 0 0);
+}
+
+@supports (background-clip: text) {
+  @media (forced-colors: none) {
+    .journal-cover[data-photo-ink] .journal-cover-title {
+      /* Align the text background with the centered object-cover crop below it. */
+      --cover-rendered-height: max(calc(100cqw / var(--cover-image-ratio)), var(--cover-frame-height));
+      --cover-image-shift: calc((var(--cover-rendered-height) + var(--cover-frame-height)) / 2 - var(--cover-overlap));
+      background-image:
+        linear-gradient(
+          var(--journal-ink) calc(100% - var(--cover-overlap)),
+          color-mix(in srgb, var(--journal-ink) 24%, transparent) calc(100% - var(--cover-overlap) + 0.25rem),
+          transparent
+        ),
+        var(--cover-image);
+      background-size: 100% 100%, auto var(--cover-rendered-height);
+      background-position: center, center calc(100% + var(--cover-image-shift));
+      background-repeat: no-repeat;
+      background-clip: text;
+      color: transparent;
+    }
+  }
 }

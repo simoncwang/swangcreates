@@ -1,13 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
-import { Instrument_Serif } from "next/font/google";
-import Image from "next/image";
+import { Barlow_Condensed, Instrument_Serif } from "next/font/google";
 import Link from "next/link";
 import GalleryCard from "@/components/GalleryCard";
+import JournalCover from "@/components/JournalCover";
 import { getAllGalleries, getGalleryCover, getGalleryDateLabel } from "@/lib/galleryLoader";
 
 const displayFont = Instrument_Serif({ subsets: ["latin"], weight: "400", display: "swap" });
-const leadPhotoSizes =
-  "(min-width: 79rem) 49rem, (min-width: 64rem) calc((100vw - 5.5rem) * 2 / 3), calc(100vw - 3rem)";
+const coverFont = Barlow_Condensed({ subsets: ["latin"], weight: "800", display: "swap" });
 const galleryPhotoSizes =
   "(min-width: 79rem) 37rem, (min-width: 40rem) calc((100vw - 5rem) / 2), calc(100vw - 3rem)";
 
@@ -18,42 +17,28 @@ export default function HomePage() {
   const featuredGallery = galleries.find((gallery) => gallery.photos.length > 0);
   const featuredPhoto = featuredGallery && getGalleryCover(featuredGallery);
   const featuredDate = featuredGallery && getGalleryDateLabel(featuredGallery);
+  const featuredPhotoCount = featuredGallery?.photos.length ?? 0;
   const otherGalleries = galleries.filter((gallery) => gallery !== featuredGallery);
   const singleGallery = otherGalleries.length === 1;
 
   return (
-    <div className="relative left-1/2 w-[min(76rem,calc(100vw-3rem))] -translate-x-1/2 space-y-16 py-6 sm:space-y-20 sm:py-10 lg:py-14">
+    <div className="photo-journal relative left-1/2 w-[min(76rem,calc(100vw-3rem))] -translate-x-1/2 space-y-16 py-5 sm:space-y-20 sm:py-8 lg:py-10">
       {featuredGallery && featuredPhoto ? (
         <section aria-labelledby="featured-title">
           <Link
             href={`/galleries/${featuredGallery.slug}`}
-            className="group grid gap-7 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-10"
+            className="group block focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
           >
-            <div>
-              {featuredDate && !featuredGallery.title.includes(featuredDate) && (
-                <p className="mb-3 text-xs font-semibold tracking-[0.16em] text-muted uppercase">{featuredDate}</p>
-              )}
-              <h1
-                id="featured-title"
-                className={`${displayFont.className} text-[clamp(3.5rem,5.8vw,6rem)] leading-[0.92] text-balance wrap-anywhere`}
-              >
-                {featuredGallery.title}
-              </h1>
-              <span className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline decoration-border underline-offset-8 group-hover:decoration-current lg:mt-8">
+            <div className="mb-3 flex items-center justify-between gap-4 border-t border-border sm:mb-4">
+              <p className="font-mono text-xs tracking-[0.08em] text-muted uppercase">
+                {featuredDate && !featuredGallery.title.includes(featuredDate) && `${featuredDate} · `}
+                {featuredPhotoCount} {featuredPhotoCount === 1 ? "photograph" : "photographs"}
+              </p>
+              <span className="inline-flex min-h-11 shrink-0 items-center gap-2 text-sm font-semibold text-journal-ink group-hover:underline group-hover:underline-offset-4">
                 View gallery <ArrowUpRight aria-hidden="true" className="size-4" />
               </span>
             </div>
-            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-surface">
-              <Image
-                src={featuredPhoto.src}
-                alt={featuredPhoto.alt}
-                {...(featuredPhoto.dimensions ?? { fill: true })}
-                sizes={leadPhotoSizes}
-                fetchPriority="high"
-                loading="eager"
-                className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
-              />
-            </div>
+            <JournalCover title={featuredGallery.title} photo={featuredPhoto} titleFont={coverFont.className} />
           </Link>
         </section>
       ) : (

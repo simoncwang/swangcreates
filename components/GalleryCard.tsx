@@ -15,7 +15,7 @@ export default function GalleryCard({ gallery, sizes }: { gallery: Gallery; size
       className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
     >
       {coverPhoto && (
-        <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-surface">
+        <div className="relative aspect-[3/2] overflow-hidden bg-surface">
           <Image
             src={coverPhoto.src}
             alt={coverPhoto.alt}
@@ -25,12 +25,12 @@ export default function GalleryCard({ gallery, sizes }: { gallery: Gallery; size
           />
         </div>
       )}
-      <div className="mt-4 flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-4 border-b border-border py-4">
         <div>
           <h3 className="text-xl font-semibold tracking-tight group-hover:underline group-hover:underline-offset-4">
             {gallery.title}
           </h3>
-          <p className="mt-1 text-sm text-muted">{details}</p>
+          <p className="mt-1.5 font-mono text-xs tracking-[0.04em] text-muted uppercase">{details}</p>
         </div>
         <ArrowUpRight aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted group-hover:text-foreground" />
       </div>

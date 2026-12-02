@@ -13,21 +13,19 @@ function formatShutterSpeed(seconds: number): string {
   return `${cameraNumber.format(seconds)}s`;
 }
 
-export function formatPhotoCaption(caption: string, camera?: CameraSettings): string {
-  if (!camera) return caption;
+export function formatCameraSettings(camera?: CameraSettings): string[] {
+  if (!camera) return [];
 
   const { model, focalLengthMm, aperture, shutterSpeedSeconds, iso } = camera;
-  const modelName = model?.trim();
+  const modelName = model?.trim() ?? "";
   const focalLengthAndAperture = [
     focalLengthMm === undefined ? "" : `${cameraNumber.format(focalLengthMm)}mm`,
     aperture === undefined ? "" : `f/${cameraNumber.format(aperture)}`,
   ].filter(Boolean).join(" ");
-  const settings = [
-    modelName?.toUpperCase() === "DC-S1RM2" ? "Lumix S1RII" : modelName,
+  return [
+    modelName.toUpperCase() === "DC-S1RM2" ? "Lumix S1RII" : modelName,
     focalLengthAndAperture,
     shutterSpeedSeconds === undefined ? "" : formatShutterSpeed(shutterSpeedSeconds),
     iso === undefined ? "" : `ISO ${iso}`,
-  ].filter(Boolean).join(", ");
-
-  return settings ? [caption.trim(), settings].filter(Boolean).join(" — ") : caption;
+  ].filter(Boolean);
 }

@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import type { Photo } from "@/lib/galleryLoader";
-import { formatPhotoCaption } from "@/lib/photoCaption";
+import { formatCameraSettings } from "@/lib/cameraSettings";
 
 // Match the gallery grid inside the padded 64rem main element.
 const thumbnailSizes = [
@@ -18,6 +18,7 @@ const viewerButtonClass = "grid size-11 shrink-0 place-items-center rounded-full
 
 export default function GalleryComponent({ photos }: { photos: Photo[] }) {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [loadedDimensions, setLoadedDimensions] = useState<{ src: string; width: number; height: number }>();
   const viewerRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -25,9 +26,12 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
   const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
-  const viewerCaption = selectedPhoto ? formatPhotoCaption(selectedPhoto.caption, selectedPhoto.camera) : "";
+  const cameraSettings = formatCameraSettings(selectedPhoto?.camera);
+  const frameDigits = Math.max(2, String(photos.length).length);
   const viewerOpen = Boolean(selectedPhoto);
-  const dimensions = selectedPhoto?.dimensions;
+  const dimensions = selectedPhoto?.dimensions ??
+    (selectedPhoto?.src === loadedDimensions?.src ? loadedDimensions : undefined);
+  const viewerHeight = dimensions ? `min(80dvh, calc(100cqw * ${dimensions.height / dimensions.width}))` : "80dvh";
   // Match the padded dialog width and the photo area's 80dvh height limit.
   const viewerSizes = dimensions
     ? `min(calc(100vw - 1.5rem), 64rem, ${(80 * dimensions.width / dimensions.height).toFixed(2)}dvh)`
@@ -145,8 +149,8 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
         }}
         onKeyDown={handleViewerKeyDown}
       >
-        {selectedPhoto && (
-          <div className="mx-auto flex h-full w-full max-w-5xl flex-col items-center justify-center gap-3">
+        {selectedPhoto && selectedIndex !== null && (
+          <div className="mx-auto flex h-full w-full max-w-5xl flex-col items-center justify-center gap-3 [container-type:inline-size]">
             <div className="flex w-full shrink-0 justify-end">
               <button
                 ref={closeButtonRef}
@@ -159,7 +163,7 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
               </button>
             </div>
 
-            <div className="relative h-[80dvh] min-h-0 w-full">
+            <div className="relative min-h-0 w-full" style={{ height: viewerHeight }}>
               <div
                 className="relative h-full w-full [touch-action:pan-y_pinch-zoom]"
                 onPointerDown={handleSwipeStart}
@@ -174,6 +178,11 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
                   fetchPriority="high"
                   sizes={viewerSizes}
                   className="object-contain"
+                  onLoad={selectedPhoto.dimensions ? undefined : ({ currentTarget: { naturalWidth, naturalHeight } }) => {
+                    if (naturalWidth && naturalHeight) {
+                      setLoadedDimensions({ src: selectedPhoto.src, width: naturalWidth, height: naturalHeight });
+                    }
+                  }}
                 />
               </div>
               {photos.length > 1 && (
@@ -198,17 +207,34 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
               )}
             </div>
 
-            {viewerCaption && (
-              <p
-                ref={captionRef}
-                tabIndex={0}
-                className="max-h-[20dvh] max-w-3xl shrink-0 overflow-y-auto overscroll-contain rounded-sm text-center text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {viewerCaption}
-              </p>
-            )}
+            <div className="w-full shrink-0 space-y-3">
+              {selectedPhoto.caption && (
+                <p
+                  ref={captionRef}
+                  tabIndex={0}
+                  className="mx-auto max-h-[20dvh] max-w-3xl overflow-y-auto overscroll-contain rounded-sm text-center text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {selectedPhoto.caption}
+                </p>
+              )}
+              <div className="flex items-start gap-4 border-t border-white/30 pt-2.5 font-mono text-xs leading-relaxed text-gray-200">
+                {cameraSettings.length > 0 && (
+                  <ul aria-label="Camera settings" className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
+                    {cameraSettings.map((setting, index) => (
+                      <li key={index} className="max-w-full wrap-anywhere">
+                        {index > 0 && <span aria-hidden="true" className="mr-3 hidden text-white/50 sm:inline">·</span>}
+                        {setting}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <span aria-hidden="true" className="ml-auto shrink-0 whitespace-nowrap tabular-nums">
+                  {String(selectedIndex + 1).padStart(frameDigits, "0")} / {String(photos.length).padStart(frameDigits, "0")}
+                </span>
+              </div>
+            </div>
             <span role="status" className="sr-only">
-              Photo {(selectedIndex ?? 0) + 1} of {photos.length}. {selectedPhoto.alt}
+              Photo {selectedIndex + 1} of {photos.length}. {selectedPhoto.alt}
             </span>
           </div>
         )}
