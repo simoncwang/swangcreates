@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { normalizeGalleryDetails, readGalleryImageFiles } from "./galleryMetadata.mjs";
+import { gallerySlug, normalizeGalleryDetails, readGalleryImageFiles } from "./galleryMetadata.mjs";
 import type { PhotoDetails } from "./galleryMetadata.mjs";
 
 export type Photo = PhotoDetails & {
@@ -18,13 +18,6 @@ export type Gallery = {
 };
 
 const galleriesDir = path.join(process.cwd(), "public/galleries");
-
-function slugify(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)+/g, "");
-}
 
 function readDetails(folderPath: string, folder: string): unknown {
   const detailsPath = path.join(folderPath, "details.json");
@@ -65,7 +58,7 @@ function loadGallery(folder: string): Gallery {
 
   return {
     ...details,
-    slug: slugify(folder),
+    slug: gallerySlug(folder),
     folder,
     photos: details.photos.map((photo) => ({
       ...photo,

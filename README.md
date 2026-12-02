@@ -18,17 +18,19 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 ## Adding Galleries
 
-Add a new folder under `public/galleries`, drop the image files into it, then run:
+Put your JPEG, PNG, or WebP exports in a separate folder. Pick a lowercase, hyphen-separated slug for the gallery URL, then preview the import:
 
 ```bash
-npm run galleries:sync
+npm run galleries:import -- "/path/to/photo exports" --slug my-trip --dry-run
 ```
 
-This creates or updates `details.json` with the current image filenames, a default cover image, and editable fields for `title`, `subtitle`, `youtube`, `alt`, and `caption`.
+Run the same command without `--dry-run` to create WebP copies and `details.json` in `public/galleries/my-trip`. Copies keep the original orientation, are at most 2400 pixels on the long edge, and have their embedded metadata removed. Available camera settings are copied to `details.json`, and the command lists photos with missing settings.
+
+Edit the gallery title and cover in `details.json`, fill in each photo's `caption` and `alt` text, and reorder the `photos` array to set the display order. Repeating the same import keeps existing copies and your edits, and appends exports with new filenames. Use distinct base filenames for each photo in a gallery.
 
 Each photo can also include `dimensions` with `width` and `height` in pixels, and a `camera` object with any of `model`, `lens`, `focalLengthMm`, `aperture`, `shutterSpeedSeconds`, and `iso`. Use numeric values for exposure settings, such as `0.004` for a shutter speed of 1/250 second.
 
-To verify gallery metadata without changing files, run:
+If a gallery already has web-ready images you manage by hand, run `npm run galleries:sync` to synchronize its filenames with `details.json`. To verify gallery metadata without changing files, run:
 
 ```bash
 npm run galleries:check

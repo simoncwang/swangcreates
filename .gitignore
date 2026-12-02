@@ -16,6 +16,9 @@
 # testing
 /coverage
 
+# gallery import staging
+/.gallery-import/
+
 # next.js
 /.next/
 /out/

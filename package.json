@@ -7,6 +7,7 @@
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
+    "galleries:import": "node scripts/import-gallery.mjs",
     "galleries:sync": "node scripts/sync-galleries.mjs",
     "galleries:check": "node scripts/sync-galleries.mjs --check"
   },
@@ -27,6 +28,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.3",
+    "exifr": "7.1.3",
+    "sharp": "0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

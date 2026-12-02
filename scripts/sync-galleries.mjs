@@ -1,18 +1,10 @@
 import fs from "fs";
 import path from "path";
 import process from "process";
-import { normalizeGalleryDetails, readGalleryImageFiles } from "../lib/galleryMetadata.mjs";
+import { normalizeGalleryDetails, readGalleryImageFiles, titleFromFolder } from "../lib/galleryMetadata.mjs";
 
 const galleriesDir = path.join(process.cwd(), "public/galleries");
 const mode = process.argv.includes("--check") ? "check" : "sync";
-
-function titleFromFolder(folder) {
-  return folder
-    .replace(/[_-]+/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .replace(/\b\w/g, (letter) => letter.toUpperCase());
-}
 
 function jsonString(value) {
   return `${JSON.stringify(value, null, 2)}\n`;
