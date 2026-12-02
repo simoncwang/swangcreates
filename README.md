@@ -26,6 +26,8 @@ npm run galleries:sync
 
 This creates or updates `details.json` with the current image filenames, a default cover image, and editable fields for `title`, `subtitle`, `youtube`, `alt`, and `caption`.
 
+Each photo can also include `dimensions` with `width` and `height` in pixels, and a `camera` object with any of `model`, `lens`, `focalLengthMm`, `aperture`, `shutterSpeedSeconds`, and `iso`. Use numeric values for exposure settings, such as `0.004` for a shutter speed of 1/250 second.
+
 To verify gallery metadata without changing files, run:
 
 ```bash
