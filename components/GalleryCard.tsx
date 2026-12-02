@@ -1,33 +1,37 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Gallery } from "@/lib/galleryLoader";
 
-// Match the home grid's columns, gaps, and the card's two borders.
-const coverSizes = [
-  "(min-width: 64rem) calc((64rem - 6rem) / 3 - 2px)",
-  "(min-width: 48rem) calc((100vw - 6rem) / 3 - 2px)",
-  "(min-width: 40rem) calc((100vw - 4.5rem) / 2 - 2px)",
-  "calc(100vw - 3rem - 2px)",
-].join(", ");
-
-export default function GalleryCard({ gallery }: { gallery: Gallery }) {
+export default function GalleryCard({ gallery, sizes }: { gallery: Gallery; sizes: string }) {
   const coverPhoto = gallery.photos.find((photo) => photo.file === gallery.cover) ?? gallery.photos[0];
+  const photoCount = gallery.photos.length;
 
   return (
-    <div className="rounded-xl border border-border bg-surface text-foreground shadow-sm overflow-hidden hover:bg-surface-hover hover:shadow-md transition">
+    <Link
+      href={`/galleries/${gallery.slug}`}
+      className="group block rounded-sm focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-accent"
+    >
       {coverPhoto && (
-        <div className="relative h-48">
+        <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-surface">
           <Image
             src={coverPhoto.src}
             alt={coverPhoto.alt}
             {...(coverPhoto.dimensions ?? { fill: true })}
-            sizes={coverSizes}
-            className="object-cover w-full h-full"
+            sizes={sizes}
+            className="h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.025]"
           />
         </div>
       )}
-      <div className="p-4">
-        <h3 className="text-lg font-semibold">{gallery.title}</h3>
+      <div className="mt-4 flex items-start justify-between gap-4">
+        <div>
+          <h3 className="text-xl font-semibold tracking-tight group-hover:underline group-hover:underline-offset-4">
+            {gallery.title}
+          </h3>
+          <p className="mt-1 text-sm text-muted">{photoCount} {photoCount === 1 ? "photo" : "photos"}</p>
+        </div>
+        <ArrowUpRight aria-hidden="true" className="mt-1 size-5 shrink-0 text-muted group-hover:text-foreground" />
       </div>
-    </div>
+    </Link>
   );
 }

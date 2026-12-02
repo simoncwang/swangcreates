@@ -1,4 +1,5 @@
 import "./globals.css";
+import { ArrowUpRight } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import ThemeToggle from "@/components/ThemeToggle";
@@ -30,13 +31,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="bg-background text-foreground font-sans">
 
-        <header className="p-6 border-b border-border bg-surface">
-          <nav className="max-w-5xl mx-auto grid grid-cols-[1fr_auto_1fr] items-center">
-            <div />
-            <Link href="/" className="text-xl font-bold hover:underline">
+        <header className="border-b border-border bg-surface px-6 py-3">
+          <nav className="mx-auto flex max-w-[76rem] items-center justify-between gap-4" aria-label="Main">
+            <Link href="/" className="text-lg font-bold tracking-tight hover:underline sm:text-xl">
               swangcreates.
             </Link>
-            <div className="flex justify-end">
+            <div className="flex items-center gap-3 sm:gap-5">
+              <a
+                href="https://www.youtube.com/@swangcreates"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-muted hover:text-foreground hover:underline"
+              >
+                YouTube <ArrowUpRight aria-hidden="true" className="size-3.5" />
+              </a>
               <ThemeToggle />
             </div>
           </nav>
