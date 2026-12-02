@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 import type { Photo } from "@/lib/galleryLoader";
+import { formatPhotoCaption } from "@/lib/photoCaption";
 
 // Match the gallery grid inside the padded 64rem main element.
 const thumbnailSizes = [
@@ -24,6 +25,7 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
   const selectedPhoto = selectedIndex === null ? null : photos[selectedIndex];
+  const viewerCaption = selectedPhoto ? formatPhotoCaption(selectedPhoto.caption, selectedPhoto.camera) : "";
   const viewerOpen = Boolean(selectedPhoto);
   const dimensions = selectedPhoto?.dimensions;
   // Match the padded dialog width and the photo area's 80dvh height limit.
@@ -196,13 +198,13 @@ export default function GalleryComponent({ photos }: { photos: Photo[] }) {
               )}
             </div>
 
-            {selectedPhoto.caption && (
+            {viewerCaption && (
               <p
                 ref={captionRef}
                 tabIndex={0}
                 className="max-h-[20dvh] max-w-3xl shrink-0 overflow-y-auto overscroll-contain rounded-sm text-center text-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                {selectedPhoto.caption}
+                {viewerCaption}
               </p>
             )}
             <span role="status" className="sr-only">
